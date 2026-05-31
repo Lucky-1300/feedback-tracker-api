@@ -2,9 +2,10 @@ const Feedback = require('../models/Feedback');
 
 exports.createFeedback = async (req, res, next) => {
   try {
-    const { title, message } = req.body;
-    if (!title || !message) return res.status(400).json({ message: 'Please add title and message' });
-    const feedback = await Feedback.create({ title, message, user: req.user._id });
+    const { title, message, description } = req.body;
+    const msg = message || description;
+    if (!title || !msg) return res.status(400).json({ message: 'Please add title and message' });
+    const feedback = await Feedback.create({ title, message: msg, user: req.user._id });
     res.status(201).json(feedback);
   } catch (err) {
     next(err);
@@ -37,7 +38,7 @@ exports.updateFeedback = async (req, res, next) => {
     if (fb.user.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Forbidden' });
 
     fb.title = req.body.title || fb.title;
-    fb.message = req.body.message || fb.message;
+    fb.message = req.body.message || req.body.description || fb.message;
     const updated = await fb.save();
     res.json(updated);
   } catch (err) {

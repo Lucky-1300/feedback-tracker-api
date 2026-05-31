@@ -16,7 +16,7 @@ app.use(cors());
 app.use(logger);
 
 app.use('/api/auth', authRoutes);
-app.use('/api/feedbacks', feedbackRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 app.get('/', (req, res) => res.json({ ok: true }));
 
