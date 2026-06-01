@@ -18,7 +18,7 @@ app.use(logger);
 app.use('/api/auth', authRoutes);
 app.use('/api/feedback', feedbackRoutes);
 
-app.get('/', (req, res) => res.json({ ok: true }));
+app.get('/', (req, res) => res.json({ message: 'Feedback Tracker API is running' }));
 
 app.use(errorHandler);
 
